@@ -1,0 +1,13 @@
+-> Sort: DigitalRate DESC  (cost=2.85..2.85 rows=0)
+    -> Filter: (((agencytotals.DigitalRequests * 100.0) / agencytotals.TotalRequests) > (select #7))  (cost=2.5..2.5 rows=0)
+        -> Table scan on AgencyTotals  (cost=2.5..2.5 rows=0)
+            -> Materialize CTE agencytotals if needed  (cost=0..0 rows=0)
+                -> Table scan on <temporary>
+                    -> Aggregate using temporary table
+                        -> Nested loop inner join  (cost=9740 rows=65151)
+                            -> Table scan on a  (cost=2.05 rows=18)
+                            -> Covering index lookup on sr using idx_servicerequest_agency_channel (AgencyCode = a.AgencyCode)  (cost=199 rows=3620)
+        -> Select #7 (subquery in condition; run only once)
+            -> Rows fetched before execution  (cost=0..0 rows=1)
+-> Select #2 (subquery in projection; run only once)
+    -> Rows fetched before execution  (cost=0..0 rows=1)
