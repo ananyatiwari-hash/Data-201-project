@@ -1,0 +1,34 @@
+body { margin: 0; background: #f9f9f9; color: #191919;
+       font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.page { max-width: 1320px; margin: 0 auto; padding: 24px 24px 40px; }
+header h1 { margin: 0 0 4px; font-size: 28px; font-weight: 650; }
+header p { margin: 0 0 20px; color: #666666; }
+.filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; background: #ffffff;
+           border: 1px solid rgba(11,11,11,0.10); border-radius: 12px; padding: 14px 16px;
+           position: sticky; top: 0; z-index: 50; }
+.filters label, .controls label { display: block; font-size: 13px; color: #666666; margin-bottom: 6px; }
+.filters .dd { width: 200px; }
+.filters .wide-dd { width: 380px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 16px 0; }
+.kpi { background: #ffffff; border: 1px solid rgba(11,11,11,0.10); border-radius: 12px; padding: 14px 16px; }
+.kpi p { margin: 0 0 4px; color: #666666; font-size: 13px; }
+.kpi strong { font-size: 26px; font-weight: 650; }
+.tabs { margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; }
+.card { background: #ffffff; border: 1px solid rgba(11,11,11,0.10); border-radius: 12px;
+        padding: 16px 16px 12px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h3 { margin: 0 0 2px; font-size: 17px; font-weight: 650; }
+.card .subtitle { margin: 0 0 10px; color: #666666; font-size: 13px; }
+.controls { margin-bottom: 8px; max-width: 420px; }
+details { margin-top: 6px; font-size: 13px; }
+summary { cursor: pointer; color: #1b64be; }
+pre.sql { background: #f4f4f4; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 12px; }
+.params { color: #666666; margin: 6px 0; }
+.data-table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { border-bottom: 1px solid #e7e7e7; padding: 4px 10px; text-align: left; }
+footer { margin-top: 24px; color: #666666; font-size: 12px; }
+@media (max-width: 900px) {
+  .grid, .kpis { grid-template-columns: 1fr; }
+  .filters .dd, .filters .wide-dd { width: 100%; }
+}
